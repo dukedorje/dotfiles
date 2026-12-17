@@ -28,3 +28,4 @@ alias ytxa="yt-dlp --audio-format aac --no-playlist -x"
 
 alias z="zellij"
 alias ccd="claude --dangerously-skip-permissions"
+alias win="virt-manager --connect qemu:///system --show-domain-console morphist-win11"

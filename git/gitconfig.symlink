@@ -1,90 +1,55 @@
-# Local/private config goes in the include
+# Git Configuration — Arch Linux
+# User name/email: set in ~/.gitconfig.local
+
 [include]
-	path = ~/.gitconfig.local
-[hub]
-	protocol = https
+    path = ~/.gitconfig.local
+
 [alias]
-	co = checkout
-	promote = !$ZSH/bin/git-promote
-	wtf     = !$ZSH/bin/git-wtf
-	rank-contributors = !$ZSH/bin/git-rank-contributors
-	count   = !git shortlog -sn
+    co = checkout
+    cob = checkout -b
+    s = status -s
+    a = add
+    ap = add -p
+    c = commit --verbose
+    ca = commit -a --verbose
+    cm = commit -m
+    cam = commit -a -m
+    m = commit --amend --verbose
+    d = diff
+    ds = diff --stat
+    dc = diff --cached
+    ls = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
+    ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
+    le = log --oneline --decorate
+    br = for-each-ref --sort=-committerdate refs/heads/ --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(contents:subject) - %(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'
+    rc = rebase --continue
+    ra = rebase --abort
+
+[core]
+    pager = diff-so-fancy | less --tabs=4 -RFX
+    excludesfile = ~/.gitignore
+
 [color]
-	diff = auto
-	status = auto
-	branch = auto
-	ui = true
-[core]
-	excludesfile = ~/.gitignore
-[apply]
-	whitespace = nowarn
-[mergetool]
-	keepBackup = false
-[difftool]
-	prompt = false
-[help]
-	autocorrect = 1
+    diff = auto
+    status = auto
+    branch = auto
+    ui = true
+
 [push]
-	# See `git help config` (search for push.default)
-	# for more information on different options of the below setting.
-	#
-	# Setting to git 2.0 default to suppress warning message
-	default = simple
-[credential]
-	helper = osxkeychain
-[alias]
-	ls = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
-	ll = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
-	lds = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short
-	le = log --oneline --decorate
-	# one-line log
-	l = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short
+    default = simple
+    autoSetupRemote = true
 
-	a = add
-	ap = add -p
-	c = commit --verbose
-	ca = commit -a --verbose
-	cm = commit -m
-	cam = commit -a -m
-	m = commit --amend --verbose
-
-	d = diff
-	ds = diff --stat
-	dc = diff --cached
-
-	s = status -s
-	co = checkout
-	cob = checkout -b
-	b = branch
-	# list branches sorted by last modified
-	br = "!git for-each-ref --sort='-authordate' --format='%(authordate)%09%(objectname:short)%09%(refname)' refs/heads | sed -e 's-refs/heads/--'"
-
-	rc = "rebase --continue"
-	ra = "rebase --abort"
-
-	# list aliases
-	aliases = "!git config -l | grep alias | cut -c 7-"
-
-	# for github remotes
-	pr  = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} refs/pull/$1/head:pr/$1 && git checkout pr/$1; }; f"
-	pr-clean = "!git for-each-ref refs/heads/pr/* --format='%(refname)' | while read ref ; do branch=${ref#refs/heads/} ; git branch -D $branch ; done"
-	# for bitbucket/stash remotes
-	spr  = "!f() { git fetch -fu ${2:-$(git remote |grep ^upstream || echo origin)} refs/pull-requests/$1/from:pr/$1 && git checkout pr/$1; }; f"
-[push]
-	default = simple
-[merge]
-	tool = meld
-[mergetool]
-	keepTemporaries = false
-	prompt = false
-[core]
-	pager = diff-so-fancy | less --tabs=4 -RFX
 [pull]
-	rebase = false
-[filter "lfs"]
-	process = git-lfs filter-process
-	required = true
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
+    rebase = false
+
 [init]
-	defaultBranch = main
+    defaultBranch = main
+
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+[safe]
+	directory = *
+	directory = *
